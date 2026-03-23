@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hubnix — Digital Agency</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy: #0d0f1a;
+    --navy2: #12152a;
+    --red: #e8400a;
+    --orange: #f97316;
+    --pink: #d946ef;
+    --purple: #7c3aed;
+    --blue: #0ea5e9;
+    --blue2: #38bdf8;
+    --white: #f0f4ff;
+    --muted: #8892b0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: .5;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 6vw;
+    background: rgba(13,15,26,.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 44px; height: 44px;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  /* SVG-drawn logo matching the uploaded image */
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    background: linear-gradient(90deg, #fff 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-links {
+    display: flex; gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: .04em;
+    transition: color .25s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-cta {
+    padding: 10px 24px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #7c3aed, #0ea5e9);
+    color: #fff !important;
+    font-weight: 700 !important;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: .04em;
+    transition: opacity .2s, transform .2s !important;
+  }
+  .nav-cta:hover { opacity: .85; }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 6vw 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Glow orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(110px);
+    pointer-events: none;
+    opacity: .35;
+  }
+  .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #7c3aed, transparent); top: -80px; left: -100px; }
+  .orb-2 { width: 440px; height: 440px; background: radial-gradient(circle, #e8400a, transparent); top: 60px; right: -80px; }
+  .orb-3 { width: 360px; height: 360px; background: radial-gradient(circle, #0ea5e9, transparent); bottom: 40px; left: 30%; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 18px;
+    border-radius: 50px;
+    border: 1px solid rgba(56,189,248,.25);
+    background: rgba(56,189,248,.06);
+    font-size: .78rem;
+    font-weight: 500;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--blue2);
+    margin-bottom: 28px;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--blue2); display: block; }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 7vw, 5.8rem);
+    line-height: 1.05;
+    letter-spacing: -2px;
+    max-width: 820px;
+    animation: fadeUp .8s .15s ease both;
+  }
+
+  h1 .grad {
+    background: linear-gradient(90deg, var(--orange) 0%, var(--pink) 45%, var(--blue) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.75;
+    font-weight: 300;
+    animation: fadeUp .8s .28s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    margin-top: 40px;
+    animation: fadeUp .8s .4s ease both;
+  }
+
+  .btn-start {
+    padding: 16px 44px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #e8400a 0%, #f97316 25%, #d946ef 55%, #7c3aed 80%, #0ea5e9 100%);
+    background-size: 200% auto;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: .02em;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-position .4s ease, transform .2s, box-shadow .2s;
+    box-shadow: 0 0 40px rgba(217,70,239,.35), 0 0 80px rgba(232,64,10,.15);
+  }
+  .btn-start:hover {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 48px rgba(217,70,239,.55), 0 4px 24px rgba(232,64,10,.3);
+  }
+
+  .btn-primary {
+    padding: 14px 34px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .95rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 36px rgba(124,58,237,.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(124,58,237,.55); }
+
+  .btn-outline {
+    padding: 14px 34px;
+    border-radius: 50px;
+    border: 1px solid rgba(255,255,255,.2);
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: .95rem;
+    text-decoration: none;
+    background: rgba(255,255,255,.04);
+    transition: background .2s, border-color .2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.4); }
+
+  /* Scroll indicator */
+  .scroll-line {
+    margin-top: 64px;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    animation: fadeUp .8s .6s ease both;
+    opacity: .5;
+  }
+  .scroll-line span { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .scroll-line .line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--muted), transparent); animation: scrollBob 2s ease-in-out infinite; }
+
+  /* ─── SECTION SHARED ─── */
+  section { position: relative; z-index: 1; padding: 100px 6vw; }
+
+  .section-label {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--blue2);
+    margin-bottom: 14px;
+    position: relative;
+    padding-left: 20px;
+  }
+  .section-label::before {
+    content: '';
+    position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 10px; height: 2px;
+    background: var(--blue2);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 520px;
+    font-weight: 300;
+  }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--navy2); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .service-card {
+    border-radius: 20px;
+    padding: 40px 36px;
+    border: 1px solid rgba(255,255,255,.07);
+    background: rgba(255,255,255,.03);
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .4s;
+    border-radius: 20px;
+  }
+  .service-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,.14); }
+  .service-card:hover::before { opacity: 1; }
+
+  .card-web::before { background: radial-gradient(circle at top left, rgba(124,58,237,.15), transparent 70%); }
+  .card-web:hover { box-shadow: 0 20px 60px rgba(124,58,237,.15); }
+
+  .card-brand::before { background: radial-gradient(circle at top left, rgba(232,64,10,.15), transparent 70%); }
+  .card-brand:hover { box-shadow: 0 20px 60px rgba(232,64,10,.15); }
+
+  .service-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px;
+    font-size: 1.6rem;
+    position: relative;
+    z-index: 1;
+  }
+  .icon-web { background: linear-gradient(135deg, rgba(124,58,237,.3), rgba(14,165,233,.3)); }
+  .icon-brand { background: linear-gradient(135deg, rgba(232,64,10,.3), rgba(217,70,239,.3)); }
+
+  .service-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    position: relative; z-index: 1;
+  }
+
+  .service-card p {
+    color: var(--muted);
+    font-size: .93rem;
+    line-height: 1.75;
+    font-weight: 300;
+    position: relative; z-index: 1;
+  }
+
+  .service-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 28px;
+    position: relative; z-index: 1;
+  }
+
+  .tag {
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    border: 1px solid rgba(255,255,255,.1);
+    color: var(--muted);
+    background: rgba(255,255,255,.04);
+  }
+
+  /* ─── WHY US ─── */
+  #why {
+    background: var(--navy);
+  }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    margin-top: 56px;
+  }
+
+  .why-card {
+    padding: 32px 28px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.06);
+    background: rgba(255,255,255,.02);
+    text-align: center;
+    transition: transform .3s;
+  }
+  .why-card:hover { transform: translateY(-4px); }
+
+  .why-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--orange), var(--pink), var(--blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .why-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+  }
+  .why-card p { color: var(--muted); font-size: .85rem; line-height: 1.65; }
+
+  /* ─── CTA ─── */
+  #cta {
+    background: var(--navy2);
+    text-align: center;
+  }
+
+  .cta-box {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 70px 50px;
+    border-radius: 28px;
+    border: 1px solid rgba(255,255,255,.08);
+    background: linear-gradient(145deg, rgba(124,58,237,.12), rgba(14,165,233,.06));
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top, rgba(124,58,237,.15), transparent 60%);
+    pointer-events: none;
+  }
+
+  .cta-box h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-box p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 36px;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-box .btn-primary { position: relative; }
+
+  .btn-email {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 14px 28px;
+    border-radius: 50px;
+    border: 1px solid rgba(217,70,239,.35);
+    background: rgba(217,70,239,.08);
+    color: #e879f9;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: .9rem;
+    text-decoration: none;
+    position: relative;
+    transition: background .2s, border-color .2s, transform .2s;
+  }
+  .btn-email:hover { background: rgba(217,70,239,.18); border-color: rgba(217,70,239,.6); transform: translateY(-2px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #080a14;
+    padding: 72px 6vw 0;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1.2fr;
+    gap: 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+
+  .footer-logo-link {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+    margin-bottom: 18px;
+  }
+
+  .footer-logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    background: linear-gradient(90deg, #fff 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+
+  .footer-tagline {
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.75;
+    font-weight: 300;
+    max-width: 280px;
+  }
+
+  .footer-col-title {
+    font-family: 'Syne', sans-serif;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 18px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: .88rem;
+    font-weight: 400;
+    transition: color .2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+
+  .footer-contact a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px 0 28px;
+    color: var(--muted);
+    font-size: .8rem;
+  }
+
+  @media (max-width: 900px) {
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+    }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 520px) {
+    .footer-inner { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+
+  /* ─── WHATSAPP BUTTON ─── */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 999;
+    box-shadow: 0 4px 24px rgba(37,211,102,.45);
+    transition: transform .2s, box-shadow .2s;
+    text-decoration: none;
+    animation: pulse-wa 3s ease infinite;
+  }
+  .whatsapp-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 8px 32px rgba(37,211,102,.6);
+    animation: none;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollBob {
+    0%, 100% { transform: scaleY(1); opacity: .6; }
+    50%       { transform: scaleY(.6); opacity: 1; }
+  }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 4px 24px rgba(37,211,102,.45); }
+    50%       { box-shadow: 0 4px 40px rgba(37,211,102,.75); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  /* ─── REVEAL ON SCROLL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── WHATSAPP GREEN BUTTON ─── */
+  .btn-wa {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 36px;
+    border-radius: 50px;
+    background: #25D366;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .95rem;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+    box-shadow: 0 0 36px rgba(37,211,102,.4);
+  }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(37,211,102,.55); }
+  .btn-wa svg { flex-shrink: 0; }
+
+  /* ─── SERVICE CARD CLICK ─── */
+  .service-card {
+    cursor: pointer;
+  }
+  .service-card .explore-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 24px;
+    padding: 9px 20px;
+    border-radius: 50px;
+    font-size: .8rem;
+    font-weight: 600;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: .04em;
+    border: 1px solid rgba(255,255,255,.15);
+    background: rgba(255,255,255,.05);
+    color: var(--white);
+    transition: background .2s, border-color .2s;
+    position: relative; z-index: 1;
+  }
+  .service-card:hover .explore-btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); }
+  .explore-btn .arrow { transition: transform .2s; }
+  .service-card:hover .explore-btn .arrow { transform: translateX(4px); }
+
+  /* ─── MODAL OVERLAY ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    z-index: 500;
+    background: rgba(8,10,20,.88);
+    backdrop-filter: blur(14px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s ease;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--navy2);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 24px;
+    max-width: 740px; width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 48px 48px 52px;
+    position: relative;
+    transform: translateY(24px) scale(.97);
+    transition: transform .35s cubic-bezier(.22,1,.36,1);
+  }
+  .modal-overlay.open .modal { transform: translateY(0) scale(1); }
+
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(255,255,255,.06);
+    color: var(--white);
+    font-size: 1.1rem;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: background .2s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,.14); }
+
+  .modal-icon {
+    width: 64px; height: 64px;
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 24px;
+  }
+
+  .modal h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+  }
+
+  .modal .modal-tagline {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 32px;
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    padding-bottom: 28px;
+  }
+
+  .modal-section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--blue2);
+    margin-bottom: 16px;
+  }
+
+  .modal-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .modal-feature {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,.07);
+    background: rgba(255,255,255,.03);
+  }
+  .modal-feature .feat-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .modal-feature h5 { font-family: 'Syne', sans-serif; font-size: .88rem; font-weight: 700; margin-bottom: 4px; }
+  .modal-feature p { color: var(--muted); font-size: .78rem; line-height: 1.5; }
+
+  .modal-process {
+    margin-bottom: 32px;
+  }
+
+  .process-steps {
+    display: flex; flex-direction: column; gap: 0;
+    position: relative;
+    padding-left: 28px;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute; left: 10px; top: 8px; bottom: 8px;
+    width: 1px; background: rgba(255,255,255,.1);
+  }
+
+  .step {
+    position: relative;
+    padding: 0 0 22px 24px;
+  }
+  .step:last-child { padding-bottom: 0; }
+  .step::before {
+    content: '';
+    position: absolute; left: -18px; top: 6px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--blue2);
+    border: 2px solid var(--navy2);
+    box-shadow: 0 0 8px rgba(56,189,248,.5);
+  }
+  .step h5 { font-family: 'Syne', sans-serif; font-size: .9rem; font-weight: 700; margin-bottom: 4px; }
+  .step p { color: var(--muted); font-size: .82rem; line-height: 1.55; }
+
+  .modal-cta-row {
+    display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px;
+  }
+
+  .modal-tags-row {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  /* scrollbar inside modal */
+  .modal::-webkit-scrollbar { width: 4px; }
+  .modal::-webkit-scrollbar-track { background: transparent; }
+  .modal::-webkit-scrollbar-thumb { background: rgba(255,255,255,.12); border-radius: 4px; }
+
+  /* ─── HOW WE WORK ─── */
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin-top: 56px;
+  }
+
+  .process-card {
+    border-radius: 20px;
+    padding: 36px 30px 30px;
+    border: 1px solid rgba(255,255,255,.07);
+    background: rgba(255,255,255,.03);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+  }
+  .process-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255,255,255,.14);
+    box-shadow: 0 20px 50px rgba(14,165,233,.1);
+  }
+  .process-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at top left, rgba(14,165,233,.08), transparent 65%);
+    opacity: 0;
+    transition: opacity .4s;
+    pointer-events: none;
+  }
+  .process-card:hover::before { opacity: 1; }
+
+  .process-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .process-num {
+    font-family: 'Syne', sans-serif;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    color: var(--blue2);
+    background: rgba(56,189,248,.1);
+    border: 1px solid rgba(56,189,248,.25);
+    padding: 4px 10px;
+    border-radius: 50px;
+    line-height: 1.4;
+  }
+
+  .process-emoji {
+    font-size: 1.9rem;
+    line-height: 1;
+  }
+
+  .process-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 10px;
+  }
+
+  .process-card p {
+    color: var(--muted);
+    font-size: .875rem;
+    line-height: 1.72;
+    font-weight: 300;
+    flex: 1;
+    margin: 0;
+  }
+
+  .process-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 18px;
+    font-size: .8rem;
+    font-weight: 600;
+    color: rgba(255,255,255,.25);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    transition: color .3s, gap .3s;
+  }
+  .process-card:hover .process-arrow { color: var(--blue2); gap: 10px; }
+  .process-card-last .process-arrow { display: none; }
+
+  .process-cta-inline {
+    margin-top: 8px;
+  }
+
+  .btn-strategy {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px;
+    border-radius: 50px;
+    background: #25D366;
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,.35);
+    transition: transform .2s, box-shadow .2s;
+    white-space: nowrap;
+  }
+  .btn-strategy:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.5); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    h1 { letter-spacing: -1px; }
+    .cta-box { padding: 48px 28px; }
+    .modal { padding: 32px 24px 36px; }
+    .modal-features { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <!-- Hubnix logo: feather/leaf petals + white sphere -->
+    <svg class="logo-icon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="lg_red" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e8400a"/>
+          <stop offset="100%" stop-color="#f97316"/>
+        </linearGradient>
+        <linearGradient id="lg_purple" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c026d3"/>
+          <stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+        <linearGradient id="lg_blue" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0ea5e9"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
+        </linearGradient>
+        <linearGradient id="lg_pink" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#f43f5e"/>
+          <stop offset="100%" stop-color="#d946ef"/>
+        </linearGradient>
+        <radialGradient id="sphereNav" cx="38%" cy="32%" r="62%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="55%" stop-color="#dde4f0"/>
+          <stop offset="100%" stop-color="#94a3b8"/>
+        </radialGradient>
+      </defs>
+      <!-- Bottom-left red/orange petal -->
+      <path d="M60 62 Q34 58 18 72 Q22 52 36 42 Q50 34 60 62Z" fill="url(#lg_red)"/>
+      <!-- Top red/orange petal -->
+      <path d="M60 62 Q56 36 42 20 Q58 18 70 28 Q80 40 60 62Z" fill="url(#lg_red)" opacity="0.85"/>
+      <!-- Left purple petal -->
+      <path d="M60 62 Q40 50 22 56 Q24 40 36 32 Q50 26 60 62Z" fill="url(#lg_purple)" opacity="0.9"/>
+      <!-- Top-right pink petal -->
+      <path d="M60 62 Q72 42 68 20 Q80 30 84 46 Q86 60 60 62Z" fill="url(#lg_pink)" opacity="0.9"/>
+      <!-- Right blue petal -->
+      <path d="M60 62 Q82 60 96 74 Q88 84 74 86 Q58 86 60 62Z" fill="url(#lg_blue)"/>
+      <!-- White sphere -->
+      <circle cx="57" cy="60" r="14" fill="url(#sphereNav)" opacity="0.97"/>
+      <!-- Sphere highlight -->
+      <ellipse cx="53" cy="55" rx="4.5" ry="3" fill="white" opacity="0.55"/>
+    </svg>
+    <span class="logo-text">Hubnix</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#cta" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-badge"><span></span>Digital Agency · India</div>
+
+  <h1>We Build <span class="grad">Brands</span><br/>That Stand Out</h1>
+  <p class="hero-sub">Hubnix crafts high-performance websites and powerful brand identities that make your business impossible to ignore.</p>
+
+  <div class="hero-btns">
+    <a href="#cta" class="btn-start">
+Start a Project
+    </a>
+  </div>
+
+  <div class="scroll-line">
+    <div class="line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="reveal">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Two focused specialisms, executed with precision — because doing fewer things better is how we deliver exceptional results.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- Web Dev -->
+    <div class="service-card card-web reveal" onclick="openModal('web')">
+      <div class="service-icon icon-web">🌐</div>
+      <h3>Web Development</h3>
+      <p>From sleek landing pages to full-featured web apps — we build fast, responsive, and conversion-optimised websites that work flawlessly on every device. Clean code, pixel-perfect design, zero fluff.</p>
+      <div class="service-tags">
+        <span class="tag">React / Next.js</span>
+        <span class="tag">Landing Pages</span>
+        <span class="tag">E-Commerce</span>
+        <span class="tag">Performance SEO</span>
+        <span class="tag">Mobile-First</span>
+      </div>
+      <div class="explore-btn">Explore Service <span class="arrow">→</span></div>
+    </div>
+
+    <!-- Brand Identity -->
+    <div class="service-card card-brand reveal" onclick="openModal('brand')">
+      <div class="service-icon icon-brand">✦</div>
+      <h3>Brand Identity</h3>
+      <p>Your brand is more than a logo — it's a feeling. We design complete visual identities: logo systems, colour palettes, typography, and brand guidelines that tell your story with confidence and clarity.</p>
+      <div class="service-tags">
+        <span class="tag">Logo Design</span>
+        <span class="tag">Visual System</span>
+        <span class="tag">Typography</span>
+        <span class="tag">Colour Strategy</span>
+        <span class="tag">Brand Guidelines</span>
+      </div>
+      <div class="explore-btn">Explore Service <span class="arrow">→</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── MODAL: WEB DEVELOPMENT ─── -->
+<div class="modal-overlay" id="modal-web" onclick="handleOverlayClick(event,'modal-web')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-web')">✕</button>
+    <div class="modal-icon" style="background:linear-gradient(135deg,rgba(124,58,237,.35),rgba(14,165,233,.35))">🌐</div>
+    <h2>Web Development</h2>
+    <p class="modal-tagline">We build websites and web apps that don't just look stunning — they perform. Every project is coded from scratch, optimised for speed, SEO, and conversions, and designed to grow with your business.</p>
+
+    <p class="modal-section-title">What's Included</p>
+    <div class="modal-features">
+      <div class="modal-feature">
+        <span class="feat-icon">⚡</span>
+        <div><h5>Landing Pages</h5><p>High-converting single-page sites built to capture leads and make your brand shine.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">🛒</span>
+        <div><h5>E-Commerce Stores</h5><p>Full-featured online stores with smooth checkout, product management, and payment integration.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">📱</span>
+        <div><h5>Mobile-First Design</h5><p>Every site looks and works perfectly on all devices — phones, tablets, desktops.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">🔍</span>
+        <div><h5>SEO Optimisation</h5><p>Structured code, fast load times, and metadata — so Google actually finds you.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">🧩</span>
+        <div><h5>Custom Web Apps</h5><p>React/Next.js powered apps — dashboards, portals, booking systems, anything you need.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">🔧</span>
+        <div><h5>Maintenance & Support</h5><p>We stay with you post-launch — updates, fixes, and improvements on WhatsApp.</p></div>
+      </div>
+    </div>
+
+    <p class="modal-section-title">Our Process</p>
+    <div class="modal-process">
+      <div class="process-steps">
+        <div class="step"><h5>Discovery Call</h5><p>We understand your goals, audience, and vision in a quick strategy call.</p></div>
+        <div class="step"><h5>Design Mockup</h5><p>You get a visual design concept before a single line of code is written.</p></div>
+        <div class="step"><h5>Development</h5><p>We build your site with clean, fast, and well-structured code.</p></div>
+        <div class="step"><h5>Review & Launch</h5><p>You review, we tweak, then we go live — simple and smooth.</p></div>
+      </div>
+    </div>
+
+    <p class="modal-section-title">Tech We Use</p>
+    <div class="modal-tags-row">
+      <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">HTML / CSS</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">WordPress</span><span class="tag">Framer</span><span class="tag">Vercel</span>
+    </div>
+
+    <div class="modal-cta-row">
+      <a href="https://wa.me/917582912139?text=Hi%20Hubnix!%20I%27m%20interested%20in%20Web%20Development%20services.%20Can%20we%20schedule%20a%20strategy%20call%3F" class="btn-wa" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book a Strategy Call
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── MODAL: BRAND IDENTITY ─── -->
+<div class="modal-overlay" id="modal-brand" onclick="handleOverlayClick(event,'modal-brand')">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-brand')">✕</button>
+    <div class="modal-icon" style="background:linear-gradient(135deg,rgba(232,64,10,.35),rgba(217,70,239,.35))">✦</div>
+    <h2>Brand Identity</h2>
+    <p class="modal-tagline">Your brand is the first impression you never get back. We build complete visual identities that communicate who you are, what you stand for, and why you're the obvious choice — before you say a single word.</p>
+
+    <p class="modal-section-title">What's Included</p>
+    <div class="modal-features">
+      <div class="modal-feature">
+        <span class="feat-icon">🎨</span>
+        <div><h5>Logo Design</h5><p>Custom logo crafted to reflect your brand's personality — versatile, timeless, and memorable.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">🖌️</span>
+        <div><h5>Colour Palette</h5><p>A strategic set of brand colours with usage rules — so every touchpoint feels consistent.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">🔤</span>
+        <div><h5>Typography System</h5><p>Curated font pairings with hierarchy rules that make your brand voice instantly recognisable.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">📐</span>
+        <div><h5>Visual Identity System</h5><p>Icons, patterns, shapes, and graphic elements that form a cohesive visual language.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">📖</span>
+        <div><h5>Brand Guidelines</h5><p>A complete guide so you (and anyone you work with) always uses your brand correctly.</p></div>
+      </div>
+      <div class="modal-feature">
+        <span class="feat-icon">📲</span>
+        <div><h5>Social Media Kit</h5><p>Profile pictures, banners, post templates — ready to use across all platforms.</p></div>
+      </div>
+    </div>
+
+    <p class="modal-section-title">Our Process</p>
+    <div class="modal-process">
+      <div class="process-steps">
+        <div class="step"><h5>Brand Discovery</h5><p>We deep-dive into your business, audience, competitors, and vision.</p></div>
+        <div class="step"><h5>Concept Design</h5><p>We present 2–3 distinct creative directions for you to choose from.</p></div>
+        <div class="step"><h5>Refinement</h5><p>You pick a direction and we refine it until it's absolutely right.</p></div>
+        <div class="step"><h5>Delivery</h5><p>You receive all files + brand guidelines in every format you'll ever need.</p></div>
+      </div>
+    </div>
+
+    <p class="modal-section-title">Deliverables</p>
+    <div class="modal-tags-row">
+      <span class="tag">SVG / PNG / PDF Files</span><span class="tag">Dark & Light Variants</span><span class="tag">Favicon</span><span class="tag">Business Card Design</span><span class="tag">Letterhead</span><span class="tag">Social Templates</span><span class="tag">Brand PDF Guide</span>
+    </div>
+
+    <div class="modal-cta-row">
+      <a href="https://wa.me/917582912139?text=Hi%20Hubnix!%20I%27m%20interested%20in%20Brand%20Identity%20services.%20Can%20we%20schedule%20a%20strategy%20call%3F" class="btn-wa" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book a Strategy Call
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── WHY US ─── -->
+<section id="why">
+  <div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-end; justify-content:space-between; margin-bottom:0;">
+    <div class="reveal">
+      <span class="section-label">Why Hubnix</span>
+      <h2 class="section-title">Built Different</h2>
+      <p class="section-sub">We're a tight team that moves fast, communicates openly, and genuinely cares about your growth.</p>
+    </div>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">100%</div>
+      <h4>Custom Work</h4>
+      <p>No templates. Every pixel is crafted specifically for your brand and goals.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">Fast</div>
+      <h4>Quick Delivery</h4>
+      <p>Efficient sprints mean you get results faster without sacrificing quality.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">24/7</div>
+      <h4>Support Always</h4>
+      <p>We're on WhatsApp. Real humans, real responses — whenever you need us.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">₹</div>
+      <h4>India Pricing</h4>
+      <p>World-class quality at prices built for the Indian market. Value, not compromise.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HOW WE WORK ─── -->
+<section id="process" style="background:var(--navy2);">
+  <div class="reveal">
+    <span class="section-label">How We Work</span>
+    <h2 class="section-title">Our 4-Step Playbook</h2>
+    <p class="section-sub">Fast, focused, and no BS. Here's how we go from brief to breakthrough in weeks, not months.</p>
+  </div>
+
+  <div class="process-grid">
+
+    <div class="process-card reveal">
+      <div class="process-top">
+        <span class="process-num">01</span>
+        <span class="process-emoji">🔍</span>
+      </div>
+      <h3>Discover & Diagnose</h3>
+      <p>Deep dive into your brand, market, and audience. We map gaps, identify opportunities, and set a clear north star before a single pixel is moved.</p>
+      <div class="process-arrow">Next step →</div>
+    </div>
+
+    <div class="process-card reveal">
+      <div class="process-top">
+        <span class="process-num">02</span>
+        <span class="process-emoji">⚡</span>
+      </div>
+      <h3>Strategise & Plan</h3>
+      <p>We build a bespoke roadmap — brand positioning, content pillars, and channel strategy — tailored to your goals and budget.</p>
+      <div class="process-arrow">Next step →</div>
+    </div>
+
+    <div class="process-card reveal">
+      <div class="process-top">
+        <span class="process-num">03</span>
+        <span class="process-emoji">🎬</span>
+      </div>
+      <h3>Create & Execute</h3>
+      <p>Our team ships fast — design, copy, and code — with relentless attention to quality. No delays, no excuses, just work that hits.</p>
+      <div class="process-arrow">Next step →</div>
+    </div>
+
+    <div class="process-card reveal process-card-last">
+      <div class="process-top">
+        <span class="process-num">04</span>
+        <span class="process-emoji">📈</span>
+      </div>
+      <h3>Measure & Scale</h3>
+      <p>Data drives everything after launch. We track, optimise, and double down on what works — turning good results into compounding growth.</p>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <div class="cta-box reveal">
+    <h2>Ready to Build Something <span style="background:linear-gradient(90deg,var(--orange),var(--pink),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Great?</span></h2>
+    <p>Reach out on WhatsApp or drop us an email — no lengthy forms, no waiting, just a real conversation.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:0;">
+    <a href="https://wa.me/917582912139?text=Hi%20Hubnix!%20I%27d%20like%20to%20book%20a%20strategy%20call." class="btn-wa" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Book a Strategy Call
+      </a>
+      <a href="mailto:hubnix45@gmail.com?subject=Project%20Enquiry%20from%20Hubnix%20Website" class="btn-email" onclick="handleEmail(event)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        hubnix45@gmail.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <a href="#hero" class="footer-logo-link">
+        <svg width="46" height="46" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="fl1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e8400a"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>
+            <linearGradient id="fl2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#d946ef"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient>
+            <linearGradient id="fl3" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+            <radialGradient id="fsg" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#8892b0"/></radialGradient>
+          </defs>
+          <path d="M50 50 Q28 30 22 12 Q15 30 20 50 Q26 68 50 50Z" fill="url(#fl1)"/>
+          <path d="M50 50 Q72 68 80 85 Q86 66 80 50 Q74 32 50 50Z" fill="url(#fl3)"/>
+          <path d="M50 50 Q62 28 58 8 Q48 15 42 28 Q36 42 50 50Z" fill="url(#fl2)"/>
+          <circle cx="46" cy="52" r="11" fill="url(#fsg)"/>
+          <circle cx="42" cy="48" r="3.5" fill="rgba(255,255,255,0.7)"/>
+        </svg>
+        <span class="footer-logo-text">Hubnix</span>
+      </a>
+      <p class="footer-tagline">A digital agency building brands that dominate — for founders who refuse to blend in.</p>
+    </div>
+
+    <div class="footer-col">
+      <h5 class="footer-col-title">Services</h5>
+      <ul class="footer-links">
+        <li><a href="#services">Brand Identity</a></li>
+        <li><a href="#services">Web Development</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5 class="footer-col-title">Contact</h5>
+      <ul class="footer-links footer-contact">
+        <li><a href="mailto:hubnix45@gmail.com?subject=Project%20Enquiry%20from%20Hubnix%20Website" onclick="handleEmail(event)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          hubnix45@gmail.com
+        </a></li>
+        <li><a href="https://wa.me/917582912139" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a></li>
+        <li><a href="https://instagram.com" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          Instagram
+        </a></li>
+        <li><a href="https://linkedin.com" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 Hubnix. All rights reserved.</span>
+    <span><span style="color:#38bdf8;">+91 75829 12139</span> &nbsp;·&nbsp; <a href="mailto:hubnix45@gmail.com?subject=Project%20Enquiry%20from%20Hubnix%20Website" style="color:#d946ef;text-decoration:none;" onclick="handleEmail(event)">hubnix45@gmail.com</a></span>
+  </div>
+</footer>
+
+<!-- ─── WHATSAPP FLOATING BUTTON ─── -->
+<a href="https://wa.me/917582912139?text=Hi%20Hubnix!%20I%27d%20like%20to%20discuss%20a%20project."
+   class="whatsapp-btn"
+   target="_blank"
+   rel="noopener"
+   title="Chat with us on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Modal logic
+  function openModal(id) {
+    const el = document.getElementById('modal-' + id);
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e, id) {
+    if (e.target === document.getElementById(id)) closeModal(id);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(m => {
+        m.classList.remove('open');
+        document.body.style.overflow = '';
+      });
+    }
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => io.observe(r));
+</script>
+
+<!-- Email toast -->
+<div id="email-toast" style="
+  position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(20px);
+  background:#1e2235; border:1px solid rgba(217,70,239,.35); color:#f0f4ff;
+  padding:12px 24px; border-radius:50px; font-size:.85rem; font-family:'DM Sans',sans-serif;
+  font-weight:500; z-index:9999; opacity:0; transition:opacity .3s, transform .3s;
+  white-space:nowrap; pointer-events:none;">
+  📋 Email copied: hubnix45@gmail.com
+</div>
+<script>
+
+  // Email handler — tries mailto, falls back to clipboard copy
+  function handleEmail(e) {
+    const email = 'hubnix45@gmail.com';
+    // Try to open mail app
+    const mailWindow = window.open('mailto:' + email + '?subject=Project%20Enquiry%20from%20Hubnix%20Website', '_self');
+    // After short delay, if still on page, copy to clipboard as fallback
+    setTimeout(() => {
+      if (document.hasFocus()) {
+        navigator.clipboard.writeText(email).then(() => {
+          const toast = document.getElementById('email-toast');
+          toast.style.opacity = '1';
+          toast.style.transform = 'translateX(-50%) translateY(0)';
+          setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(-50%) translateY(20px)';
+          }, 2800);
+        }).catch(() => {});
+      }
+    }, 600);
+  }
+
+</script>
+</body>
+</html>
